@@ -1,0 +1,9 @@
+---
+- name: Deploy FastAPI App
+  hosts: prod
+  tasks:
+    - name: Stop and remove old container
+      shell: docker rm -f fastapi-container || true
+
+    - name: Pull and Run new container
+      shell: "docker run -d --name fastapi-container -p 80:8000 runcalc-app:{{ docker_tag }}"
